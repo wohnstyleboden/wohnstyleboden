@@ -125,7 +125,7 @@
   <script src="js/lang.js?v=71"></script>
   <script src="js/nav.js?v=2"></script>
   <script>
-    const catLabels = { laminaat: {de:'Laminat',en:'Laminate'}, pvc: {de:'PVC-Böden',en:'PVC Flooring'}, visgraat: {de:'Fischgrätboden',en:'Herringbone Floor'}, parkett: {de:'Parkett',en:'Parquet'}, zubehor: {de:'Zubehör',en:'Accessories'}, uitverkoop: {de:'Ausverkauf',en:'Sale'} };
+    const catLabels = { laminaat: {de:'Laminat',en:'Laminate'}, pvc: {de:'Vinylböden',en:'Vinyl Flooring'}, visgraat: {de:'Fischgrätboden',en:'Herringbone Floor'}, parkett: {de:'Parkett',en:'Parquet'}, zubehor: {de:'Zubehör',en:'Accessories'}, uitverkoop: {de:'Ausverkauf',en:'Sale'} };
     function getLang() { return localStorage.getItem('lang') || 'de'; }
     function getCatLabel(cat) { const k = catLabels[cat]; if (!k) return cat; return typeof k==='object' ? (k[getLang()]||k.de) : k; }
     const params = new URLSearchParams(location.search);

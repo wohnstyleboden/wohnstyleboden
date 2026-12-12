@@ -372,12 +372,12 @@
         en: 'Laminate flooring combines timeless design with robust durability. Our collection features a wide range of decors – from light oak structures to modern grey tones – for every living style.'
       },
       pvc: {
-        de: 'PVC-Böden überzeugen durch ihre Wasserfestigkeit und einfache Pflege. Ideal für Küche, Bad und stark beanspruchte Bereiche – in zahlreichen Holz- und Steindekoren erhältlich.',
-        en: 'PVC floors impress with their waterproofness and easy maintenance. Ideal for kitchens, bathrooms and high-traffic areas – available in numerous wood and stone decors.'
+        de: 'Vinylböden überzeugen durch ihre Wasserfestigkeit und einfache Pflege. Ideal für Küche, Bad und stark beanspruchte Bereiche – in zahlreichen Holz- und Steindekoren erhältlich.',
+        en: 'Vinyl floors impress with their waterproofness and easy maintenance. Ideal for kitchens, bathrooms and high-traffic areas – available in numerous wood and stone decors.'
       },
       visgraat: {
-        de: 'Das klassische Fischgrätmuster verleiht jedem Raum eine edle, zeitlose Eleganz. Erhältlich als Laminat, PVC oder Echtholzparkett – für einen stilvollen Auftritt.',
-        en: 'The classic herringbone pattern gives every room a noble, timeless elegance. Available as laminate, PVC or real wood parquet – for a stylish appearance.'
+        de: 'Das klassische Fischgrätmuster verleiht jedem Raum eine edle, zeitlose Eleganz. Erhältlich als Laminat, Vinyl oder Echtholzparkett – für einen stilvollen Auftritt.',
+        en: 'The classic herringbone pattern gives every room a noble, timeless elegance. Available as laminate, vinyl or real wood parquet – for a stylish appearance.'
       },
       parkett: {
         de: 'Echtholzparkett steht für natürliche Wärme und unvergleichliche Qualität. Jede Diele ist ein Unikat mit einzigartiger Maserung – nachhaltig, langlebig und wertsteigernd.',
@@ -409,7 +409,7 @@
     const catLabels = {
       uitverkoop: { de: 'Ausverkauf', en: 'Sale' },
       laminaat: { de: 'Laminat', en: 'Laminate' },
-      pvc: { de: 'PVC-Böden', en: 'PVC Flooring' },
+      pvc: { de: 'Vinylböden', en: 'Vinyl Flooring' },
       visgraat: { de: 'Fischgrätboden', en: 'Herringbone Floor' },
       parkett: { de: 'Parkett', en: 'Parquet' },
       zubehor: { de: 'Zubehör', en: 'Accessories' }
@@ -467,15 +467,15 @@
       },
       pvc: {
         types: [
-          { key: 'pvc', cat: 'pvc', tag: null, de: 'PVC-Böden', en: 'PVC Flooring' },
-          { key: 'pvc_click', cat: 'pvc', tag: 'klick', de: 'Klick-PVC', en: 'Click PVC' },
-          { key: 'pvc_lijm', cat: 'pvc', tag: 'klebe', de: 'Klebe-PVC', en: 'Glue PVC' },
-          { key: 'pvc_visgraat', cat: 'visgraat', tag: 'pvc', de: 'Fischgrät-PVC', en: 'Herringbone PVC' },
+          { key: 'pvc', cat: 'pvc', tag: null, de: 'Vinylböden', en: 'Vinyl Flooring' },
+          { key: 'pvc_click', cat: 'pvc', tag: 'klick', de: 'Klick-Vinyl', en: 'Click Vinyl' },
+          { key: 'pvc_lijm', cat: 'pvc', tag: 'klebe', de: 'Klebe-Vinyl', en: 'Glue Vinyl' },
+          { key: 'pvc_visgraat', cat: 'visgraat', tag: 'pvc', de: 'Fischgrät-Vinyl', en: 'Herringbone Vinyl' },
         ],
         brands: [
           { key: 'pvc_moduleo', cat: 'pvc', tag: null, brand: 'moduleo', label: 'Moduleo' },
           { key: 'pvc_mflor', cat: 'pvc', tag: null, brand: 'mflor', label: 'mFLOR' },
-          { key: 'pvc_quickstep', cat: 'pvc', tag: null, brand: 'quick-step', de: 'QuickStep PVC', en: 'QuickStep PVC' },
+          { key: 'pvc_quickstep', cat: 'pvc', tag: null, brand: 'quick-step', de: 'QuickStep Vinyl', en: 'QuickStep Vinyl' },
           { key: 'pvc_belakos', cat: 'pvc', tag: null, brand: 'belakos', label: 'Belakos' },
         ]
       },
@@ -483,8 +483,8 @@
         types: [
           { key: 'visgraat', cat: 'visgraat', tag: null, de: 'Fischgrätboden', en: 'Herringbone Floor' },
           { key: 'visgraat_laminaat', cat: 'visgraat', tag: 'laminat', de: 'Fischgrät-Laminat', en: 'Herringbone Laminate' },
-          { key: 'visgraat_pvc_click', cat: 'visgraat', tag: 'klick', de: 'Klick-PVC Fischgrät', en: 'Click-PVC Herringbone' },
-          { key: 'visgraat_pvc_klebe', cat: 'visgraat', tag: 'klebe', de: 'Klebe-PVC Fischgrät', en: 'Glue-PVC Herringbone' },
+          { key: 'visgraat_pvc_click', cat: 'visgraat', tag: 'klick', de: 'Klick-Vinyl Fischgrät', en: 'Click-Vinyl Herringbone' },
+          { key: 'visgraat_pvc_klebe', cat: 'visgraat', tag: 'klebe', de: 'Klebe-Vinyl Fischgrät', en: 'Glue-Vinyl Herringbone' },
           { key: 'visgraat_parkett', cat: 'visgraat', tag: 'parkett', de: 'Fischgrät-Parkett', en: 'Herringbone Parquet' },
         ],
         brands: [
@@ -514,7 +514,7 @@
     const catDefs = [
       { cat: 'uitverkoop', de: 'Ausverkauf', en: 'Sale' },
       { cat: 'laminaat', de: 'Laminat', en: 'Laminate' },
-      { cat: 'pvc', de: 'PVC-Böden', en: 'PVC Flooring' },
+      { cat: 'pvc', de: 'Vinylböden', en: 'Vinyl Flooring' },
       { cat: 'visgraat', de: 'Fischgrätboden', en: 'Herringbone Floor' },
       { cat: 'parkett', de: 'Parkett', en: 'Parquet' },
       { cat: 'zubehor', de: 'Zubehör', en: 'Accessories' }
