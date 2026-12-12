@@ -1,0 +1,24 @@
+{
+  "uitleg": "Merken in 'offline_merken' worden niet op de website getoond, maar blijven in products.json staan. Haal een merk uit de lijst om het weer online te zetten. '(zonder merk)' staat voor producten zonder merk.",
+  "offline_merken": [
+    "(zonder merk)",
+    "AGT",
+    "Beautifloor",
+    "Classen",
+    "Co-Pro",
+    "Douwes Dekker",
+    "Egger",
+    "Gelasta",
+    "James",
+    "Kronopol",
+    "Kronoswiss",
+    "Kronotex",
+    "mFLOR",
+    "Moduleo",
+    "Nautica Home",
+    "Quick-Step",
+    "Saffier",
+    "TFD",
+    "vtwonen"
+  ]
+}

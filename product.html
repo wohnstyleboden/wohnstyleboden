@@ -123,7 +123,7 @@
   </div>
 
   <script src="js/lang.js?v=71"></script>
-  <script src="js/nav.js?v=1"></script>
+  <script src="js/nav.js?v=2"></script>
   <script>
     const catLabels = { laminaat: {de:'Laminat',en:'Laminate'}, pvc: {de:'PVC-Böden',en:'PVC Flooring'}, visgraat: {de:'Fischgrätboden',en:'Herringbone Floor'}, parkett: {de:'Parkett',en:'Parquet'}, zubehor: {de:'Zubehör',en:'Accessories'}, uitverkoop: {de:'Ausverkauf',en:'Sale'} };
     function getLang() { return localStorage.getItem('lang') || 'de'; }
@@ -131,11 +131,13 @@
     const params = new URLSearchParams(location.search);
     const productId = params.get('id');
 
-    fetch('products.json?v=' + Date.now())
-      .then(r => r.json())
-      .then(data => {
+    Promise.all([
+      fetch('products.json?v=' + Date.now()).then(r => r.json()),
+      window.wsMerkenReady || Promise.resolve(new Set())
+    ])
+      .then(([data, offline]) => {
         const p = (data.products || []).find(x => x.id === productId);
-        if (!p) { showNotFound(); return; }
+        if (!p || (window.wsIsOnline && !window.wsIsOnline(p, offline))) { showNotFound(); return; }
         document.title = p.name + ' &ndash; WohnStyle Boden';
         renderProduct(p);
       })
