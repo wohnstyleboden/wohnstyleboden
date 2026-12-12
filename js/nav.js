@@ -1,3 +1,26 @@
+// ---- Merken online/offline: zie merken.json ----
+(function() {
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  window.wsMerkenReady = fetch('merken.json?v=' + Date.now())
+    .then(function(r) { return r.ok ? r.json() : {}; })
+    .then(function(d) { return new Set((d.offline_merken || []).map(norm)); })
+    .catch(function() { return new Set(); });
+  window.wsIsOnline = function(p, offline) {
+    if (!p || p.online === false) return false;
+    return !offline.has(norm(p.brand || '(zonder merk)'));
+  };
+  function hideBrandLinks(offline) {
+    document.querySelectorAll('a[href*="brand="]').forEach(function(a) {
+      var m = a.getAttribute('href').match(/[?&]brand=([^&#]*)/);
+      if (m && offline.has(norm(decodeURIComponent(m[1])))) a.style.display = 'none';
+    });
+  }
+  window.wsMerkenReady.then(function(offline) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { hideBrandLinks(offline); });
+    else hideBrandLinks(offline);
+  });
+})();
+
 (function() {
   // Inject mobile menu HTML
   var NAV_HTML = `
@@ -366,7 +389,12 @@
   if (!window._navProducts) {
     fetch('https://raw.githubusercontent.com/wohnstyleboden/wohnstyleboden/main/products.json')
       .then(function(r) { return r.json(); })
-      .then(function(d) { window._navProducts = Array.isArray(d) ? d : (d.products || []); })
+      .then(function(d) {
+        var list = Array.isArray(d) ? d : (d.products || []);
+        return window.wsMerkenReady.then(function(offline) {
+          window._navProducts = list.filter(function(p) { return window.wsIsOnline(p, offline); });
+        });
+      })
       .catch(function() {});
   }
 
