@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
@@ -311,7 +311,7 @@
               <select id="filterSort" onchange="renderProducts()">
                 <option value="popular" data-i18n="products.sort.popular">Beliebtheit</option>
                 <option value="name" data-i18n="products.sort.name">Name A-Z</option>
-                <option value="price_asc" data-i18n="products.sort.price_asc">Preis aufsteigend</option>
+                <option value="price_asc" data-i18n="products.sort.price_asc" selected>Preis aufsteigend</option>
                 <option value="price_desc" data-i18n="products.sort.price_desc">Preis absteigend</option>
               </select>
             <button class="view-toggle-btn" id="viewToggleBtn" onclick="toggleView()" aria-label="Toggle view">
@@ -327,7 +327,7 @@
             <input type="text" id="searchInput" placeholder="" oninput="renderProducts()">
             <select id="filterSort2" onchange="renderProducts()">
               <option value="name" data-i18n="products.sort.name">Name A-Z</option>
-              <option value="price_asc" data-i18n="products.sort.price_asc">Preis aufsteigend</option>
+              <option value="price_asc" data-i18n="products.sort.price_asc" selected>Preis aufsteigend</option>
               <option value="price_desc" data-i18n="products.sort.price_desc">Preis absteigend</option>
             </select>
           </div>
